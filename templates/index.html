@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cacciatore International - AI & Automatizácia</title>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #1a202c 0%, #23283b 100%);
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+        }
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(24, 29, 42, 0.95);
+            border-bottom: 1px solid #d32f2f33;
+            box-shadow: 0 2px 16px rgba(211,47,47,0.12);
+            backdrop-filter: blur(8px);
+        }
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+            padding: 0 32px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .nav-logo-icon {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 2px 8px rgba(211,47,47,0.3);
+        }
+        .nav-logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff6b6b, #d32f2f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 8px rgba(211,47,47,0.15);
+        }
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            margin-left: 32px;
+            font-size: 1rem;
+            transition: color 0.2s, text-shadow 0.2s;
+            text-shadow: 0 1px 4px rgba(211,47,47,0.08);
+        }
+        .nav-links a:hover {
+            color: #ff6b6b;
+            text-shadow: 0 2px 8px rgba(211,47,47,0.18);
+        }
+        .hero {
+            padding-top: 120px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 64px auto;
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: bold;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, #fff, #ff6b6b, #fff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 24px rgba(211,47,47,0.12);
+        }
+        .hero-subtitle {
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, #ff6b6b, #d32f2f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 12px rgba(211,47,47,0.10);
+        }
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 32px;
+            text-shadow: 0 1px 6px rgba(211,47,47,0.08);
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+        .btn {
+            padding: 14px 36px;
+            font-size: 1.15rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(211,47,47,0.10);
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #d32f2f, #b71c1c);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #b71c1c, #d32f2f);
+            transform: scale(1.07);
+            box-shadow: 0 4px 16px rgba(211,47,47,0.18);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #d32f2f;
+            border: 2px solid #d32f2f;
+        }
+        .btn-outline:hover {
+            background: #d32f2f22;
+            color: #fff;
+            transform: scale(1.07);
+            box-shadow: 0 4px 16px rgba(211,47,47,0.18);
+        }
+        .section {
+            max-width: 1200px;
+            margin: 0 auto 64px auto;
+            padding: 0 32px;
+        }
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: bold;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, #fff, #ff6b6b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 12px rgba(211,47,47,0.10);
+        }
+        .section-desc {
+            font-size: 1.15rem;
+            color: #e0e0e0;
+            margin-bottom: 32px;
+            text-shadow: 0 1px 6px rgba(211,47,47,0.08);
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+        .card {
+            background: #23283b;
+            border: 1px solid #d32f2f;
+            border-radius: 18px;
+            padding: 36px 32px;
+            box-shadow: 0 6px 32px rgba(211,47,47,0.10);
+            margin-bottom: 0;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 48px rgba(211,47,47,0.18);
+            border-color: #ff6b6b;
+        }
+        .card-icon {
+            background: #d32f2f;
+            border-radius: 10px;
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            box-shadow: 0 2px 8px rgba(211,47,47,0.15);
+        }
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 8px rgba(211,47,47,0.10);
+        }
+        .card-desc {
+            font-size: 1.05rem;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            text-shadow: 0 1px 6px rgba(211,47,47,0.08);
+        }
+        .card-list {
+            list-style: none;
+            padding: 0;
+        }
+        .card-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        .feature-icon {
+            color: #d32f2f;
+            margin-right: 10px;
+            font-size: 1.2rem;
+            text-shadow: 0 1px 4px rgba(211,47,47,0.10);
+        }
+        .footer {
+            background: #181f2a;
+            color: #e0e0e0;
+            text-align: center;
+            padding: 40px 0 20px 0;
+            font-size: 1.05rem;
+            border-top: 1px solid #d32f2f33;
+            box-shadow: 0 -2px 12px rgba(211,47,47,0.10);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-logo">
+                <span class="nav-logo-icon">🔴</span>
+                <span class="nav-logo-text">Cacciatore International</span>
+            </div>
+            <div class="nav-links">
+                <a href="#about">O nás</a>
+                <a href="#products">Produkty</a>
+                <a href="#contact">Kontakt</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-title">Revolúcia v AI & Automatizácii</div>
+        <div class="hero-subtitle">Budúcnosť automatizácie je tu</div>
+        <div class="hero-desc">Cacciatore International je priekopník v oblasti umelej inteligencie a automatizácie procesov. Transformujeme spôsob, akým firmy pracujú, pomocou najmodernejších technológií.</div>
+        <div class="hero-buttons">
+            <button class="btn btn-primary">Zistiť viac</button>
+            <button class="btn btn-outline">Kontaktujte nás</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="section-title">O spoločnosti</div>
+        <div class="section-desc">Sme moderná IT spoločnosť špecializujúca sa na vývoj AI riešení a automatizáciu podnikových procesov pre firmy po celom svete.</div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <div class="card-title">Expertný tím</div>
+                <div class="card-desc">Náš tím tvoria špičkoví odborníci v oblasti AI, strojového učenia a automatizácie s mnoholetými skúsenosťami.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <div class="card-title">Globálny dosah</div>
+                <div class="card-desc">Spolupracujeme s klientmi po celom svete a dodávame riešenia, ktoré zodpovedajú najvyšším medzinárodným štandardom.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <div class="card-title">Spoľahlivosť</div>
+                <div class="card-desc">Poskytujeme bezpečné a spoľahlivé riešenia so zárukou kvality a nepretržitou technickou podporou.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <div class="section-title">Naše produkty</div>
+        <div class="section-desc">Inovatívne riešenia pre automatizáciu a umelú inteligenciu, ktoré posunú vašu firmu do budúcnosti.</div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <div class="card-title">DEATH TRADING BOT</div>
+                <div class="card-desc">Pokročilé obchodné roboty využívajúce AI algoritmy pre automatizované obchodovanie na finančných trhoch s vysokou presnosťou a rýchlosťou.</div>
+                <ul class="card-list">
+                    <li><span class="feature-icon">⚡</span>Algoritmické obchodovanie</li>
+                    <li><span class="feature-icon">⚡</span>Riadenie rizík</li>
+                    <li><span class="feature-icon">⚡</span>Analýza trhových trendov</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <div class="card-title">AI Automatizácia</div>
+                <div class="card-desc">Automatizované systémy na báze AI pre optimalizáciu firemných procesov, zvýšenie efektivity a zníženie nákladov.</div>
+                <ul class="card-list">
+                    <li><span class="feature-icon">⚡</span>Automatizácia workflow</li>
+                    <li><span class="feature-icon">⚡</span>Prediktívna analýza</li>
+                    <li><span class="feature-icon">⚡</span>Integrácia s existujúcimi systémami</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">💡</div>
+                <div class="card-title">Inovačné riešenia</div>
+                <div class="card-desc">Vývoj na mieru, konzultácie a implementácia najnovších technológií v oblasti AI a automatizácie.</div>
+                <ul class="card-list">
+                    <li><span class="feature-icon">⚡</span>Vývoj na mieru</li>
+                    <li><span class="feature-icon">⚡</span>Konzultácie</li>
+                    <li><span class="feature-icon">⚡</span>Implementácia technológií</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="section-title">Kontakt</div>
+        <div class="section-desc">Radi vám odpovieme na vaše otázky alebo pripravíme riešenie na mieru.</div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">📧</div>
+                <div class="card-title">Email</div>
+                <div class="card-desc">info@cacciatore-international.com</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📞</div>
+                <div class="card-title">Telefón</div>
+                <div class="card-desc">+421 900 123 456</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📍</div>
+                <div class="card-title">Adresa</div>
+                <div class="card-desc">Bratislava, Slovensko</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        &copy; 2025 Cacciatore International. Všetky práva vyhradené.
+    </footer>
+</body>
+</html>
