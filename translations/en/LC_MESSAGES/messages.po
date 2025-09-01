@@ -1,0 +1,21 @@
+# English translations
+msgid "Expert Team"
+msgstr "Expert Team"
+
+msgid "Global Reach"
+msgstr "Global Reach"
+
+msgid "Reliability"
+msgstr "Reliability"
+
+msgid "Our Products"
+msgstr "Our Products"
+
+msgid "DEATH TRADING BOT"
+msgstr "DEATH TRADING BOT"
+
+msgid "AI Automation"
+msgstr "AI Automation"
+
+msgid "Innovative Solutions"
+msgstr "Innovative Solutions"

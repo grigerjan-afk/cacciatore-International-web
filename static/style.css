@@ -1,0 +1,22 @@
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #181f2a; color: #fff; }
+.modal-section { background: #2c3446; border-radius: 16px; padding: 24px 20px; margin-bottom: 24px; box-shadow: 0 2px 16px rgba(211,47,47,0.10); text-align: left; }
+.modal-section.light { background: #3a4256; }
+.modal-title { font-size: 2rem; font-weight: bold; margin-bottom: 8px; color: #fff; text-align: left; }
+.modal-subtitle { font-size: 1.2rem; color: #e57373; margin-bottom: 18px; text-align: left; }
+.modal-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.modal-list li { display: flex; align-items: center; margin-bottom: 8px; font-size: 1rem; color: #e0e0e0; text-align: left; }
+.benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.benefit-item { margin-bottom: 12px; }
+.benefit-title { font-weight: bold; margin-bottom: 2px; }
+.benefit-desc { font-size: 0.98rem; color: #bdbdbd; }
+.modal-list .feature-icon { color: #43ea7a; margin-right: 8px; font-size: 1.2rem; }
+.modal-list .feature-icon.red { color: #d32f2f; }
+.modal-list .feature-icon.purple { color: #b39ddb; }
+.modal-list .feature-icon.blue { color: #29b6f6; }
+.modal-list .feature-icon.yellow { color: #ffd600; }
+.modal-list .feature-icon.green { color: #43ea7a; }
+.modal-list .feature-icon.orange { color: #ff9800; }
+.modal-list .feature-icon.cyan { color: #00bcd4; }
+.btn { padding: 12px 32px; font-size: 1.1rem; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; transition: background 0.2s, color 0.2s, transform 0.2s; }
+.btn-outline { background: transparent; color: #d32f2f; border: 2px solid #d32f2f; }
+.btn-outline:hover { background: #d32f2f22; color: #fff; transform: scale(1.05); }

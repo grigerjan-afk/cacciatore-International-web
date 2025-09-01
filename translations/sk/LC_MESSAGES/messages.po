@@ -1,0 +1,21 @@
+# Slovak translations
+msgid "Expert Team"
+msgstr "Expertný tím"
+
+msgid "Global Reach"
+msgstr "Globálny dosah"
+
+msgid "Reliability"
+msgstr "Spoľahlivosť"
+
+msgid "Our Products"
+msgstr "Naše produkty"
+
+msgid "DEATH TRADING BOT"
+msgstr "DEATH TRADING BOT"
+
+msgid "AI Automation"
+msgstr "AI Automatizácia"
+
+msgid "Innovative Solutions"
+msgstr "Inovačné riešenia"

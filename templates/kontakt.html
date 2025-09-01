@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontaktujte nás</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .kontakt-wrap { display: flex; gap: 40px; justify-content: center; margin-top: 32px; }
+        .kontakt-info { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+        .kontakt-card { background: #23283b; border-radius: 16px; padding: 24px 20px; box-shadow: 0 2px 16px rgba(211,47,47,0.10); display: flex; align-items: flex-start; gap: 16px; }
+        .kontakt-icon { background: #d32f2f; border-radius: 8px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2rem; }
+        .kontakt-details { display: flex; flex-direction: column; gap: 4px; }
+        .kontakt-form { flex: 1; background: #23283b; border-radius: 16px; padding: 32px 28px; box-shadow: 0 2px 16px rgba(211,47,47,0.10); }
+        .kontakt-form h3 { color: #fff; margin-bottom: 18px; }
+        .form-group { margin-bottom: 18px; }
+        .form-label { display: block; color: #e0e0e0; margin-bottom: 6px; font-weight: 500; }
+        .form-input, .form-textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: none; background: #2c3446; color: #fff; font-size: 1rem; }
+        .form-textarea { min-height: 80px; resize: vertical; }
+        .form-input:focus, .form-textarea:focus { outline: 2px solid #d32f2f; }
+        .form-btn { width: 100%; padding: 14px 0; background: linear-gradient(90deg, #d32f2f, #b71c1c); color: #fff; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+        .form-btn:hover { background: linear-gradient(90deg, #b71c1c, #d32f2f); transform: scale(1.03); }
+        @media (max-width: 900px) { .kontakt-wrap { flex-direction: column; gap: 24px; } }
+    </style>
+</head>
+<body>
+    <h1 style="text-align:center;font-size:2.5rem;font-weight:bold;margin-top:32px;background:linear-gradient(90deg,#fff,#ff6b6b);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Kontaktujte nás</h1>
+    <p style="text-align:center;color:#e0e0e0;font-size:1.15rem;margin-bottom:24px;">Sme pripravení diskutovať o vašich potrebách a nájsť najlepšie riešenie pre vašu firmu.</p>
+    <div class="kontakt-wrap">
+        <div class="kontakt-info">
+            <div class="kontakt-card">
+                <div class="kontakt-icon">🏢</div>
+                <div class="kontakt-details">
+                    <div style="font-weight:bold;color:#fff;">Spoločnosť</div>
+                    <div>Cacciatore International L.L.C-FZ</div>
+                </div>
+            </div>
+            <div class="kontakt-card">
+                <div class="kontakt-icon">�️</div>
+                <div class="kontakt-details">
+                    <div style="font-weight:bold;color:#fff;">Typ spoločnosti</div>
+                    <div>Limited Liability Company</div>
+                </div>
+            </div>
+            <div class="kontakt-card">
+                <div class="kontakt-icon">🆔</div>
+                <div class="kontakt-details">
+                    <div style="font-weight:bold;color:#fff;">License Number</div>
+                    <div>2536400.01</div>
+                </div>
+            </div>
+            <div class="kontakt-card">
+                <div class="kontakt-icon">🔢</div>
+                <div class="kontakt-details">
+                    <div style="font-weight:bold;color:#fff;">Formation Number</div>
+                    <div>2536400</div>
+                </div>
+            </div>
+            <div class="kontakt-card">
+                <div class="kontakt-icon">&#128205;</div>
+                <div class="kontakt-details">
+                    <div style="font-weight:bold;color:#fff;">Sídlo</div>
+                    <div>Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai, U.A.E.</div>
+                </div>
+            </div>
+            <div class="kontakt-card">
+                <div class="kontakt-icon">&#9993;</div>
+                <div class="kontakt-details">
+                    <div style="font-weight:bold;color:#fff;">E-mail</div>
+                    <div>office@cacciatoreint.com</div>
+                </div>
+            </div>
+            <div class="kontakt-card">
+                <div class="kontakt-icon">&#128222;</div>
+                <div class="kontakt-details">
+                    <div style="font-weight:bold;color:#fff;">Telefón</div>
+                    <div>+421 900 123 456</div>
+                    <div>Pondelok - Piatok, 9:00 - 18:00</div>
+                </div>
+            </div>
+        </div>
+        <form class="kontakt-form">
+            <h3>Napíšte nám</h3>
+            <div class="form-group">
+                <label class="form-label" for="meno">Meno a priezvisko</label>
+                <input class="form-input" type="text" id="meno" name="meno" placeholder="Zadajte vaše meno...">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="email">E-mailová adresa</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="Zadajte váš e-mail...">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="sprava">Správa</label>
+                <textarea class="form-textarea" id="sprava" name="sprava" placeholder="Popíšte vaše požiadavky..."></textarea>
+            </div>
+            <button type="submit" class="form-btn">Odoslať správu &rarr;</button>
+        </form>
+    </div>
+</body>
+</html>
